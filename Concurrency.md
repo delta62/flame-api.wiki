@@ -1,0 +1,8 @@
+- Upon connecting to the server each client generates and saves an ID
+  - IDs are opaque string tokens and are not parsed by the server in any fashion
+  - IDs should be sufficiently random such that collisions are extremely unlikely
+  - There is no need to renew IDs. They can be stored permanently.
+- Upon arming the device, a lock is placed on the resource for the client's ID
+  - Server side, the lock is automatically released after 30 seconds of inactivity
+- You cannot arm the device if it has another user's lock placed on it.
+- You cannot send commands to the device if it has another user's lock placed on it.
