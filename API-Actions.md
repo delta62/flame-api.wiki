@@ -1,0 +1,83 @@
+### Current Lock Status
+`GET /burner/lock`
+
+Retrieve data regarding the current state of the system lock
+
+#### Responses
+- 200
+  ``` json
+  {
+    "state": "LOCKED|UNLOCKED"
+  }
+  ```
+
+### Arm
+`POST /burner/lock`
+
+Obtain a lock on the device and listen for further commands
+
+``` json
+{
+  "status": "LOCKED",
+  "lockId": "<id of current client>"
+}
+```
+
+#### Responses
+- 200 The burner was armed and is locked for the current client
+- 409 The device is locked
+
+### Disarm
+`POST /burner/lock`
+
+Release any locks currently held and cease listening for commands from this user
+
+``` json
+{
+  "status": "UNLOCKED",
+  "lockId": "<id of current client>"
+}
+```
+
+#### Responses
+- 200 The burner was disarmed and is no longer locked for the current user
+- 409 The burner is not locked for the current user
+
+### Channel on
+`POST /burner/channel/:channel`
+
+Turn the specified channel on.
+
+- Channel can be 0, 1, or 2. Other values are ignored.
+- Channel 0 refers to the left-most burner. Higher channels are further to the right.
+- Channels are automatically turned off by the server after a reasonable
+  amount of time.
+
+``` json
+{
+  "status": true,
+  "lockId": "<id of current client>"
+}
+```
+
+#### Responses
+- 200 The channel was turned on successfully
+- 409 The burner is not locked for the current user
+
+### Channel off
+`POST /burner/channel/:channel`
+
+- Channel can be 0, 1, or 2. Other values are ignored.
+- Channel 0 refers to the left-most burner. Higher channels are further to the right.
+- Turning off a channel that's already off has no effect.
+
+``` json
+{
+  "status": false,
+  "lockId": "<id of current client>"
+}
+```
+
+#### Responses
+- 200 The channel was turned off successfully
+- 409 The burner is not locked for the current user
