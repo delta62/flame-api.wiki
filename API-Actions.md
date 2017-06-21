@@ -18,7 +18,7 @@ Obtain a lock on the device and listen for further commands
 
 ``` json
 {
-  "status": "LOCKED",
+  "state": "LOCKED",
   "lockId": "<id of current client>"
 }
 ```
@@ -34,7 +34,7 @@ Release any locks currently held and cease listening for commands from this user
 
 ``` json
 {
-  "status": "UNLOCKED",
+  "state": "UNLOCKED",
   "lockId": "<id of current client>"
 }
 ```
@@ -55,7 +55,7 @@ Turn the specified channel on.
 
 ``` json
 {
-  "status": true,
+  "state": true,
   "lockId": "<id of current client>"
 }
 ```
@@ -73,7 +73,7 @@ Turn the specified channel on.
 
 ``` json
 {
-  "status": false,
+  "state": false,
   "lockId": "<id of current client>"
 }
 ```
