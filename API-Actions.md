@@ -1,3 +1,15 @@
+### System Status
+`GET /status`
+
+#### Responses
+- 200
+  ``` json
+  {
+    "uptime": <uptime in seconds>,
+    "version": <API version>
+  }
+  ```
+
 ### Current Lock Status
 `GET /burner/lock`
 
