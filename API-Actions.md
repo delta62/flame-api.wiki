@@ -5,8 +5,8 @@
 - 200
   ``` json
   {
-    "uptime": <uptime in seconds>,
-    "version": <API version>
+    "uptime": 0,
+    "version": "<API semver>"
   }
   ```
 
