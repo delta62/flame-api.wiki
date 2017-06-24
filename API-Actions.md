@@ -60,7 +60,7 @@ Release any locks currently held and cease listening for commands from this user
 
 Turn the specified channel on.
 
-- Channel can be 0, 1, or 2. Other values are ignored.
+- Channel can be 0, 1, or 2.
 - Channel 0 refers to the left-most burner. Higher channels are further to the right.
 - Channels are automatically turned off by the server after a reasonable
   amount of time.
@@ -74,12 +74,13 @@ Turn the specified channel on.
 
 #### Responses
 - 200 The channel was turned on successfully
+- 404 The channel number is invalid
 - 409 The burner is not locked for the current user
 
 ### Channel off
 `POST /burner/channel/:channel`
 
-- Channel can be 0, 1, or 2. Other values are ignored.
+- Channel can be 0, 1, or 2.
 - Channel 0 refers to the left-most burner. Higher channels are further to the right.
 - Turning off a channel that's already off has no effect.
 
@@ -92,4 +93,5 @@ Turn the specified channel on.
 
 #### Responses
 - 200 The channel was turned off successfully
+- 404 The channel number is invalid
 - 409 The burner is not locked for the current user
