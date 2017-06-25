@@ -37,7 +37,8 @@ Obtain a lock on the device and listen for further commands
 
 #### Responses
 - 200 The burner was armed and is locked for the current client
-- 409 The device is locked
+- 409 The device is lockedj
+- 415 An invalid `Content-Type` header was sent
 
 ### Disarm
 `POST /burner/lock`
@@ -54,6 +55,7 @@ Release any locks currently held and cease listening for commands from this user
 #### Responses
 - 200 The burner was disarmed and is no longer locked for the current user
 - 409 The burner is not locked for the current user
+- 415 An invalid `Content-Type` header was sent
 
 ### Channel on
 `POST /burner/channel/:channel`
@@ -76,6 +78,7 @@ Turn the specified channel on.
 - 200 The channel was turned on successfully
 - 404 The channel number is invalid
 - 409 The burner is not locked for the current user
+- 415 An invalid `Content-Type` header was sent
 
 ### Channel off
 `POST /burner/channel/:channel`
@@ -95,3 +98,4 @@ Turn the specified channel on.
 - 200 The channel was turned off successfully
 - 404 The channel number is invalid
 - 409 The burner is not locked for the current user
+- 415 An invalid `Content-Type` header was sent
