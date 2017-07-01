@@ -36,7 +36,13 @@ Obtain a lock on the device and listen for further commands
 ```
 
 #### Responses
-- 200 The burner was armed and is locked for the current client
+- 200 The burner was armed and is locked for the current client. Since
+  v1.1.0 the idle timeout before locks are automatically released is included.
+  ``` json
+  {
+    "timeout": 0
+  }
+  ```
 - 409 The device is lockedj
 - 415 An invalid `Content-Type` header was sent
 
